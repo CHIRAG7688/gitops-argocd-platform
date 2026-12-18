@@ -1,0 +1,11 @@
+# Secrets & local overrides
+*.secret.yaml
+*.key
+*.pem
+.env
+.env.*
+
+# Rendered temporary files
+dist/
+rendered/
+*.sarif

@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: workloads
+  namespace: argocd
+spec:
+  description: Application workloads managed by GitOps
+  sourceRepos:
+    - https://github.com/CHIRAG7688/gitops-argocd-platform.git
+  destinations:
+    - namespace: sample-api-dev
+      server: https://kubernetes.default.svc
+    - namespace: sample-api-staging
+      server: https://kubernetes.default.svc
+    - namespace: sample-api-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: Observability and core cluster platform add-ons
+  sourceRepos:
+    - https://github.com/CHIRAG7688/gitops-argocd-platform.git
+    - https://github.com/CHIRAG7688/observability-prometheus-grafana-loki.git
+    - https://prometheus-community.github.io/helm-charts
+    - https://grafana.github.io/helm-charts
+  destinations:
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"

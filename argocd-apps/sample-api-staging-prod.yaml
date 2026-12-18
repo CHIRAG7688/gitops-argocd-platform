@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-api-staging
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  project: workloads
+  source:
+    repoURL: https://github.com/CHIRAG7688/gitops-argocd-platform.git
+    targetRevision: main
+    path: apps/sample-api/overlays/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sample-api-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-api-prod
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  project: workloads
+  source:
+    repoURL: https://github.com/CHIRAG7688/gitops-argocd-platform.git
+    targetRevision: main
+    path: apps/sample-api/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sample-api-prod
+  syncPolicy:
+    # Manual sync recommended for production promotion approval
+    syncOptions:
+      - CreateNamespace=true

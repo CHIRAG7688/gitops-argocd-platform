@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: sample-api-prod
+resources:
+  - ../../base
+namePrefix: prod-
+images:
+  - name: acredpdev00001.azurecr.io/sample-api
+    newName: acredpprod00001.azurecr.io/sample-api
+    newTag: sha-0000000
+replicas:
+  - name: sample-api
+    count: 2
+patches:
+  - target:
+      kind: Namespace
+      name: sample-api
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: sample-api-prod
